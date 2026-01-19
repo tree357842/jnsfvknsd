@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VR ChatGPT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a-scene>
+  <a-sky color="#050505"></a-sky>
+
+  <!-- Chat Panel -->
+  <a-plane
+    position="0 1.6 -2"
+    width="2.8"
+    height="1.5"
+    color="#111"
+    material="opacity:0.95">
+  </a-plane>
+
+  <!-- Text Output -->
+  <a-text
+    id="chatText"
+    value="VR ChatGPT\n\nEnter API info below"
+    position="-1.35 2.25 -1.99"
+    width="2.7"
+    color="#00ffd5"
+    wrap-count="60">
+  </a-text>
+
+  <!-- Ground -->
+  <a-plane
+    rotation="-90 0 0"
+    width="20"
+    height="20"
+    color="#222">
+  </a-plane>
+
+</a-scene>
+
+<!-- 2D Overlay UI -->
+<div id="ui">
+  <input id="apiKey" type="password" placeholder="API Key">
+  <input id="baseUrl" placeholder="Base URL" value="https://api.openai.com/v1">
+  <input id="model" placeholder="Model" value="gpt-4o-mini">
+  <textarea id="prompt" placeholder="Your message..." rows="3"></textarea>
+  <button id="sendBtn">Send</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
