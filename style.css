@@ -1,41 +1,11 @@
 body {
   margin: 0;
   overflow: hidden;
-  font-family: system-ui, sans-serif;
 }
 
-#ui {
+#hidden-ui {
   position: fixed;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 92%;
-  max-width: 600px;
-  background: rgba(10,10,10,0.95);
-  padding: 10px;
-  border-radius: 10px;
-  box-shadow: 0 0 20px rgba(0,255,200,0.2);
+  opacity: 0;
+  pointer-events: none;
 }
-
-#ui input,
-#ui textarea,
-#ui button {
-  width: 100%;
-  margin: 4px 0;
-  padding: 6px;
-  background: #1a1a1a;
-  color: #fff;
-  border: 1px solid #333;
-  border-radius: 6px;
-}
-
-#ui button {
-  cursor: pointer;
-  background: #00ffd5;
-  color: #000;
-  font-weight: bold;
-}
-
-#ui button:hover {
-  background: #00e6bf;
 }
