@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
   <title>VR ChatGPT</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
@@ -10,47 +10,98 @@
 
 <body>
 
-<a-scene>
+<a-scene cursor="rayOrigin: mouse">
+
   <a-sky color="#050505"></a-sky>
 
+  <!-- Camera -->
+  <a-entity id="rig" position="0 0 0">
+    <a-camera position="0 1.6 0"></a-camera>
+
+    <!-- Controllers / Hands -->
+    <a-entity laser-controls="hand: left"></a-entity>
+    <a-entity laser-controls="hand: right"></a-entity>
+  </a-entity>
+
   <!-- Chat Panel -->
-  <a-plane
-    position="0 1.6 -2"
-    width="2.8"
-    height="1.5"
-    color="#111"
-    material="opacity:0.95">
+  <a-plane position="0 1.6 -2"
+           width="3"
+           height="1.6"
+           color="#111"
+           material="opacity:0.95">
   </a-plane>
 
-  <!-- Text Output -->
-  <a-text
-    id="chatText"
-    value="VR ChatGPT\n\nEnter API info below"
-    position="-1.35 2.25 -1.99"
-    width="2.7"
-    color="#00ffd5"
-    wrap-count="60">
+  <!-- Chat Text -->
+  <a-text id="chatText"
+          value="VR ChatGPT\n\nFill API info below"
+          position="-1.45 2.35 -1.99"
+          width="2.9"
+          color="#00ffd5"
+          wrap-count="65">
   </a-text>
 
-  <!-- Ground -->
-  <a-plane
-    rotation="-90 0 0"
-    width="20"
-    height="20"
-    color="#222">
-  </a-plane>
+  <!-- VR Buttons -->
+  <a-entity position="0 0.7 -1.6">
+
+    <a-box class="btn" position="-0.8 0 0"
+           depth="0.1" height="0.25" width="0.6"
+           color="#00ffd5"
+           data-action="apikey">
+      <a-text value="API KEY" align="center" color="#000"
+              position="0 0 0.06" width="2"></a-text>
+    </a-box>
+
+    <a-box class="btn" position="0 0 0"
+           depth="0.1" height="0.25" width="0.6"
+           color="#00ffd5"
+           data-action="baseurl">
+      <a-text value="BASE URL" align="center" color="#000"
+              position="0 0 0.06" width="2"></a-text>
+    </a-box>
+
+    <a-box class="btn" position="0.8 0 0"
+           depth="0.1" height="0.25" width="0.6"
+           color="#00ffd5"
+           data-action="model">
+      <a-text value="MODEL" align="center" color="#000"
+              position="0 0 0.06" width="2"></a-text>
+    </a-box>
+
+    <a-box class="btn" position="0 -0.35 0"
+           depth="0.1" height="0.25" width="1.6"
+           color="#ffae00"
+           data-action="prompt">
+      <a-text value="ENTER MESSAGE"
+              align="center" color="#000"
+              position="0 0 0.06" width="4"></a-text>
+    </a-box>
+
+    <a-box class="btn" position="0 -0.7 0"
+           depth="0.1" height="0.25" width="1.6"
+           color="#00ff88"
+           data-action="send">
+      <a-text value="SEND"
+              align="center" color="#000"
+              position="0 0 0.06" width="4"></a-text>
+    </a-box>
+
+  </a-entity>
+
+  <a-plane rotation="-90 0 0"
+           width="20" height="20"
+           color="#222"></a-plane>
 
 </a-scene>
 
-<!-- 2D Overlay UI -->
-<div id="ui">
-  <input id="apiKey" type="password" placeholder="API Key">
-  <input id="baseUrl" placeholder="Base URL" value="https://api.openai.com/v1">
-  <input id="model" placeholder="Model" value="gpt-4o-mini">
-  <textarea id="prompt" placeholder="Your message..." rows="3"></textarea>
-  <button id="sendBtn">Send</button>
+<!-- Hidden HTML inputs (used by Quest keyboard) -->
+<div id="hidden-ui">
+  <input id="apiKey">
+  <input id="baseUrl" value="https://api.openai.com/v1">
+  <input id="model" value="gpt-4o-mini">
+  <textarea id="prompt"></textarea>
 </div>
 
 <script src="app.js"></script>
 </body>
 </html>
+
